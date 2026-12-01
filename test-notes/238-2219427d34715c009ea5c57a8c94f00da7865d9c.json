@@ -1,0 +1,28 @@
+{
+  "title": "本轮 Minecraft 基岩版实机测试 · BTA6 2.7.0",
+  "intro": "游戏显示语言设为简体中文，优先用 BTA 手机里的西班牙语作者设置复测，再切换英语抽查。导入本站转换后下载的世界副本。",
+  "samples": [
+    {
+      "name": "ZH+EN.BTA.mcworld",
+      "url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZH%2BEN.BTA.mcworld",
+      "purpose": "二次转换主测附件。下载后直接上传本站转换，再把输出导入游戏。"
+    },
+    {
+      "name": "ZHOnly.BTA.mcworld",
+      "url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZHOnly.BTA.mcworld",
+      "purpose": "仅中文回填对照。单独上传、转换并导入，比较职业和地点名称的语言回退。"
+    },
+    {
+      "name": "Original.BTA.mcworld",
+      "url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Original.BTA.mcworld",
+      "purpose": "首次转换原包对照。若要做连续回填，用这个原包的脚本，将上一轮输出的资源包语言文件按原字节放回，再上传转换。双语放回 en_US.lang 和 zh_CN.lang，仅中文只放回 zh_CN.lang。"
+    }
+  ],
+  "checks": [
+    "优先测 #201：在银行和警局附近打开手机地图。核对银行、警察局，以及机场、动物园、大学等原有中文条目。选中银行和警局各走一趟，观察远距离与靠近后的 GPS 名称、方向、距离和抵达后清除。区块不可读时允许显示原名，请记录发生位置与靠近后的表现。",
+    "护送任务：目标若为银行或警局，检查地点名、方向、距离、倒计时和任务是否能正常完成。护送句式可沿用作者语言。若方便，另测一个自定义名称或无地点身份的同名 Banco／Comisaría，名称应保留原文。",
+    "联合检查 #199：录用出租车司机后检查通知和当前职业，再观察值班、GPS、升星通知能否按原顺序同屏。升星检查星数、原因、覆盖及约四秒后消失。钱包拆钞检查「拆开一张 $1,000 钞票捆」和实际到账；有机会可补测每日奖励与声望通知。",
+    "既有功能抽查：右侧 HUD 日期、正常五行及有债务时六行和小地图；士兵表单标题、正文、关闭及参数；购买餐厅椅或自动售货机时核对名称、价格、扣款和物品。",
+    "反馈请附游戏版本、所用附件、BTA 作者语言、地点或任务、复现步骤和截图。地图问题请注明是远处还是已经到达。"
+  ]
+}

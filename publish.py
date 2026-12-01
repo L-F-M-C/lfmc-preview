@@ -59,6 +59,27 @@ def extract_static(archive, destination):
         raise ValueError("Missing LFMC site entry files")
 
 
+def test_notes(pr, sha):
+    path = Path(__file__).resolve().parent / "test-notes" / f"{pr}-{sha}.json"
+    if not path.is_file():
+        return ""
+    notes = json.loads(path.read_text(encoding="utf-8"))
+    escape = html.escape
+    samples = "".join(
+        f'<li><a href="{escape(item["url"])}">{escape(item["name"])}</a>'
+        f' · {escape(item["purpose"])}</li>' for item in notes["samples"]
+    )
+    checks = "".join(f"<li>{escape(item)}</li>" for item in notes["checks"])
+    return (
+        '<details open style="margin-top:0.5rem">'
+        f'<summary><strong>{escape(notes["title"])}</strong></summary>'
+        f'<p>{escape(notes["intro"])}</p>'
+        f'<h2 style="font-size:1em">转换附件</h2><ul>{samples}</ul>'
+        f'<h2 style="font-size:1em">游戏内检查</h2><ol>{checks}</ol>'
+        '</details>'
+    )
+
+
 def annotate(snapshot, pr, sha, expected_version, ci):
     page = snapshot / "index.html"
     source = page.read_text(encoding="utf-8")
@@ -74,7 +95,7 @@ def annotate(snapshot, pr, sha, expected_version, ci):
         'background:#fef3c7;color:#222;font:14px system-ui">'
         f'<strong>LFMC 测试站 · PR #{pr} · v{html.escape(expected_version)}</strong><br>'
         f'提交 <code>{sha}</code> · 部署时间 <time>{timestamp}</time> · '
-        f'<a href="{pr_url}">查看 PR</a></aside>'
+        f'<a href="{pr_url}">查看 PR</a>{test_notes(pr, sha)}</aside>'
     )
     output, count = re.subn(r"<body(?:\s[^>]*)?>", lambda match: match[0] + banner, source,
                             count=1, flags=re.IGNORECASE)
